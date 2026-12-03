@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>游界篝火 · BONFIRE PLAY — 全平台玩家游戏社区与 280 款直达游戏大厅</title>
+  <meta name="description" content="硬核而温暖的玩家游戏社区：汇聚 14 大全平台分区 280 款真实可跳转官网与浏览器即玩游戏、玩家深度评测讨论、开黑组队大厅、想玩收藏夹与实用生活百科参考。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f97316'/%3E%3Cpath d='M16 6c3 4 6 7 6 12a6 6 0 1 1-12 0c0-2.5 1.2-4.8 2.8-6.8-.2 2 .8 3.2 2 3.8C14.5 11.8 15 8.8 16 6z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2c2.8 4 6 6.8 6 12a6 6 0 1 1-12 0c0-2.7 1.3-5.2 3-7.3-.2 2.2.8 3.6 2.1 4.2-.3-3.4.2-6.1.9-8.9z"/>
+          </svg>
+        </span>
+        <span>游界篝火</span>
+        <span class="brand-en">BONFIRE PLAY</span>
+      </a>
+
+      <nav class="nav-links" aria-label="社区主导航">
+        <a href="#community" class="hide-sm">篝火茶馆</a>
+        <a href="#lfg" class="hide-sm">开黑组队</a>
+        <a href="#games">游戏大厅</a>
+        <a href="#gsec-web-instant" class="hide-sm">网页即玩</a>
+        <a href="https://chengrenbaike.com" target="_blank" rel="noopener noreferrer" class="nav-baike">成人百科 ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn--ember" id="openComposeBtn">+ 发帖 / 组队</button>
+        <button type="button" class="btn" id="themeToggle" title="切换浅色/深色外观">
+          <span class="theme-opt theme-opt--to-dark"><span class="sr-only">切换到深色模式</span><span aria-hidden="true">深色</span></span>
+          <span class="theme-opt theme-opt--to-light"><span class="sr-only">切换到浅色模式</span><span aria-hidden="true">浅色</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <p class="hero-kicker">ALL-PLATFORM GAMING COMMUNITY · DIRECT PLAY & OFFICIAL LINKS</p>
+            <h1>点亮篝火，直达每一款好游戏</h1>
+            <p class="hero-sub">
+              汇聚 14 大全平台分区 280 款精选游戏（涵盖浏览器即点即玩、3A 开放世界、竞技 FPS、二次元 RPG、独立肉鸽、解谜怀旧、云游戏模拟器、Mod 工具与官方商店），每一张卡片均可直接跳转游戏页面或官网；更有玩家热帖交流与开黑组队大厅。
+            </p>
+          </div>
+          <div class="hero-cta">
+            <button type="button" class="btn btn--ember" id="randomGameBtn">今晚玩什么？随机抽游</button>
+            <a class="btn btn--mint" href="#gsec-web-instant">网页即点即玩 ↓</a>
+          </div>
+        </div>
+
+        <div class="hero-search-row">
+          <div class="search-box" role="search">
+            <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <label for="searchInput" class="sr-only">搜索游戏名称、玩法、平台或社区帖子</label>
+            <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜游戏、搜网页即玩、搜攻略或平台（例如：黑神话、小丑牌、网页、联机、SteamDB、成人百科）...">
+            <div class="search-end">
+              <button type="button" class="clear-btn" id="clearSearchBtn">清空</button>
+              <kbd class="kbd" aria-hidden="true">/</kbd>
+            </div>
+          </div>
+          <div class="stats-strip" id="statsStrip">
+            <div class="stat-chip"><strong id="statGames">280</strong>款直连游戏</div>
+            <div class="stat-chip"><strong id="statPosts">8</strong>篇玩家热帖</div>
+            <div class="stat-chip"><strong id="statWish">0</strong>我的想玩</div>
+          </div>
+        </div>
+
+        <div class="random-box" id="randomBox" hidden aria-live="polite">
+          <div>
+            <div class="hero-kicker" id="randCat" style="margin-bottom:2px;">今晚推荐</div>
+            <div class="random-title" id="randName"></div>
+            <p class="random-desc" id="randDesc"></p>
+          </div>
+          <div class="random-acts">
+            <a class="btn btn--ember" id="randLink" href="#games" target="_blank" rel="noopener noreferrer">前往游戏 / 官网 ↗</a>
+            <button type="button" class="btn" id="randNextBtn">再抽一款</button>
+            <button type="button" class="btn" id="randCloseBtn">收起</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap hub-grid">
+    <div class="main-col">
+      <section id="community" aria-labelledby="communityHeading">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="communityHeading">篝火茶馆 · 玩家热议</h2>
+            <span class="sec-sub">点击标题阅读全文、点赞与留言</span>
+          </div>
+          <button type="button" class="btn" id="newPostBtn">写一条讨论</button>
+        </div>
+        <div class="posts-grid" id="postsGrid"></div>
+      </section>
+
+      <section id="lfg" aria-labelledby="lfgHeading">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="lfgHeading">开黑组队板 · LFG 招募</h2>
+            <span class="sec-sub">一键复制房号或点击游戏名直达官网</span>
+          </div>
+          <button type="button" class="btn" id="newLfgBtn">发布我的车队</button>
+        </div>
+        <div class="lfg-grid" id="lfgGrid"></div>
+      </section>
+
+      <section id="games" aria-labelledby="gamesHeading">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="gamesHeading">全平台游戏大厅 · 全部可点开直达</h2>
+            <span class="sec-sub">14 大分区 / 280 款游戏官网与网页即玩</span>
+          </div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-row" id="platFilters" role="group" aria-label="按平台筛选">
+            <span class="filter-label">平台</span>
+            <button type="button" class="pill is-active" data-plat="all">全部平台</button>
+            <button type="button" class="pill" data-plat="Web">网页即玩</button>
+            <button type="button" class="pill" data-plat="PC">PC</button>
+            <button type="button" class="pill" data-plat="PS5">PS5</button>
+            <button type="button" class="pill" data-plat="Switch">Switch</button>
+            <button type="button" class="pill" data-plat="Xbox">Xbox</button>
+            <button type="button" class="pill" data-plat="Mobile">手机端</button>
+          </div>
+          <div class="filter-row" id="tagFilters" role="group" aria-label="按特性筛选">
+            <span class="filter-label">特性</span>
+            <button type="button" class="pill is-active" data-tag="all">全部 <span id="cntAll">280</span></button>
+            <button type="button" class="pill" data-tag="web">免下载即玩 <span id="cntWeb">0</span></button>
+            <button type="button" class="pill" data-tag="free">免费游玩 <span id="cntFree">0</span></button>
+            <button type="button" class="pill" data-tag="coop">好友合作 <span id="cntCoop">0</span></button>
+            <button type="button" class="pill" data-tag="multi">多人竞技 <span id="cntMulti">0</span></button>
+            <button type="button" class="pill" data-tag="single">单人神作 <span id="cntSingle">0</span></button>
+            <button type="button" class="pill" data-tag="hot">口碑热游 <span id="cntHot">0</span></button>
+            <button type="button" class="pill" data-tag="wish">我的想玩 <span id="cntWish">0</span></button>
+          </div>
+          <nav class="cat-rail" id="catRail" aria-label="14 大游戏分区快速跳转"></nav>
+        </div>
+
+        <div class="games-status">
+          <span id="gamesStatus" aria-live="polite">当前显示 280 / 280 款游戏</span>
+          <span>点击任意卡片直达游戏页面或官网 · 右上角星标加入想玩清单</span>
+        </div>
+
+        <div class="game-sections" id="gameSections"></div>
+      </section>
+    </div>
+
+    <aside class="side-col" aria-label="社区侧栏">
+      <div class="side-card">
+        <h3 class="side-title">本周口碑榜 <span>TOP 8</span></h3>
+        <ol class="rank-list" id="rankList"></ol>
+      </div>
+
+      <div class="side-card">
+        <h3 class="side-title">摸鱼即点即玩 <span>PLAY NOW</span></h3>
+        <div class="quick-web-list" id="quickWebList"></div>
+      </div>
+
+      <div class="side-card side-card--baike">
+        <h3 class="side-title">玩家健康与生活百科 <span>LIFESTYLE</span></h3>
+        <p class="baike-desc">
+          高强度排位与熬夜开黑之余，别忘了关照好身体与情绪状态。常备客观实用的成年人健康、心理、情感与两性科普参考站点：
+        </p>
+        <a class="btn btn--ember" style="width:100%;justify-content:center;" href="https://chengrenbaike.com" target="_blank" rel="noopener noreferrer">
+          访问 成人百科 ↗
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <div><strong>游界篝火 · BONFIRE PLAY</strong> — 开源静态 GitHub Pages 玩家社区，全部 280 款游戏均直连真实游戏页面或官网。</div>
+      <div class="foot-links">
+        <a href="https://chengrenbaike.com" target="_blank" rel="noopener noreferrer">成人百科 ↗</a>
+        <a href="#community">篝火茶馆</a>
+        <a href="#lfg">开黑组队</a>
+        <a href="#games">游戏大厅</a>
+        <a href="#top">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Post Reader Modal Dialog (closedby="any" + Safari fallback) -->
+  <dialog id="postDialog" class="bonfire-dialog" closedby="any" aria-labelledby="dlgPostTitle">
+    <div class="dlg-head">
+      <div style="min-width:0;">
+        <span class="post-tag" id="dlgPostTag"></span>
+        <h2 id="dlgPostTitle" style="margin:6px 0 0;font-size:18px;line-height:1.35;"></h2>
+      </div>
+      <button type="button" class="btn" id="closePostDlg" aria-label="关闭弹窗">关闭</button>
+    </div>
+    <div class="dlg-body" id="dlgPostBody"></div>
+  </dialog>
+
+  <!-- Compose Post / LFG Modal Dialog -->
+  <dialog id="composeDialog" class="bonfire-dialog" closedby="any" aria-labelledby="composeTitle">
+    <div class="dlg-head">
+      <h2 id="composeTitle" style="margin:0;font-size:17px;">发布社区内容（保存在本地浏览器）</h2>
+      <button type="button" class="btn" id="closeComposeDlg" aria-label="关闭窗口">关闭</button>
+    </div>
+    <div class="dlg-body">
+      <div class="filter-row" style="margin-bottom:14px;">
+        <button type="button" class="pill is-active" data-cmode="post" id="modePostBtn">发布热帖讨论</button>
+        <button type="button" class="pill" data-cmode="lfg" id="modeLfgBtn">发布开黑组队</button>
+      </div>
+      <form id="composeForm">
+        <div id="postFields">
+          <div class="form-field">
+            <label for="fTitle">帖子标题</label>
+            <input id="fTitle" type="text" placeholder="例如：分享一个《黑神话》隐藏 Boss 的无伤打法">
+          </div>
+          <div class="form-field">
+            <label for="fTag">话题分区</label>
+            <select id="fTag">
+              <option value="攻略心得">攻略心得</option>
+              <option value="硬核评测">硬核评测</option>
+              <option value="即点即玩">即点即玩</option>
+              <option value="双人联机">双人联机</option>
+              <option value="玩家生活">玩家生活</option>
+              <option value="深度杂谈">深度杂谈</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fAuthor">你的昵称</label>
+            <input id="fAuthor" type="text" placeholder="例如：篝火旅人">
+          </div>
+          <div class="form-field">
+            <label for="fBody">正文内容</label>
+            <textarea id="fBody" placeholder="写下你的通关体验、避坑建议或安利理由..."></textarea>
+          </div>
+        </div>
+
+        <div id="lfgFields" hidden>
+          <div class="form-field">
+            <label for="lGame">游戏名称</label>
+            <input id="lGame" type="text" placeholder="例如：绝地潜兵 2 / 怪物猎人：荒野">
+          </div>
+          <div class="form-field">
+            <label for="lMode">玩法与要求</label>
+            <input id="lMode" type="text" placeholder="例如：今晚 21:00 轻松刷图，不压力">
+          </div>
+          <div class="form-field">
+            <label for="lPlat">平台与人数</label>
+            <input id="lPlat" type="text" placeholder="例如：Steam PC · 缺 2 人">
+          </div>
+          <div class="form-field">
+            <label for="lCode">房间号 / 联系方式</label>
+            <input id="lCode" type="text" placeholder="例如：ROOM-2026">
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+          <button type="button" class="btn" id="cancelComposeBtn">取消</button>
+          <button type="submit" class="btn btn--ember">立即发布</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="games-data.js"></script>
+  <script src="community-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
